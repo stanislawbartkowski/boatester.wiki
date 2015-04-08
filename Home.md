@@ -16,7 +16,7 @@ It consists only of two Python's modules and a few classes and methods. The purp
     * Run a program (binary, shell script, bat script) and propagate test result (passed / failed) by exit code
     * Run a python unittest TestSuite object. http://docs.python.org/library/unittest.html#testsuite-objects. Test result is propagated by unittest assertion methods.
 
-Start now: [GettingStarted.md]
+Start now: [GettingStarted.md](GettingStarted)
 
 Advanced: http://code.google.com/p/boatester/wiki/AdvancedBoaTester
 
