@@ -19,7 +19,7 @@ For instance:
 
 ## Prepare test properties files ##
 
-test.property file should contain some property to make it different then the other test cases. Cannot contain keys: testcase (Python Test Case object) nor command (command test case)
+test.property file should contain some property to make it different than the other test cases. Cannot contain keys: test case (Python Test Case object) nor command (command test case)
 
 test.properties
 
@@ -29,7 +29,7 @@ descr=Test custom test case
 runcommand=prog.sh
 ```
 
-runcommand property contains command to run.
+runcommand property contains a command to run.
 
 Test case property could contain reference to some environment variable:
 Details on property file: http://www.python.org/doc//current/library/configparser.html
@@ -59,7 +59,7 @@ class MyFactory:
 ```
 
 Factory class should have 'constructTestCase' method. It this test case (test.property file is passed as tepar parameter) has runcommand property than factory returns 'ReportTestCase' object.
-Otherwise return None value.
+Otherwise, return None value.
 
 ## Prepare custom TestCase object ##
 
@@ -83,7 +83,7 @@ class ReportTestCase(unittest.TestCase):
         self.assertTrue(res)
 ```
 
-It should extends unittest.TestCase object.
+It should extend unittest.TestCase object.
 
 ```
     def setUp(self):
@@ -109,7 +109,7 @@ Runs command and make sure that command exits with code 0
         self.assertTrue(res)
 ```
 
-Compares all files in out in the test case directory with the out directory in test running directory. Test fails if any difference has been found.
+Compares all files in out in the test case directory with the out directory in test running directory. The test fails if any difference has been found.
 
 ## Test script to run ##
 
