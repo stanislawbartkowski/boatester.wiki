@@ -34,11 +34,23 @@ runcommand property contains command to run.
 Test case property could contain reference to some environment variable:
 Details on property file: http://www.python.org/doc//current/library/configparser.html
 Only three variables are supported:
+
 |Name | Meaning |
 |:----|:--------|
 |globresdir|Directory for global resources|
 |resdir|Directory for current test case resources|
 |rundir|Working directory for test execution|
+
+{|
+|Orange
+|Apple
+|-
+|Bread
+|Pie
+|-
+|Butter
+|Ice cream 
+|}
 
 ## Prepare custom test case factory ##
 
@@ -168,5 +180,4 @@ http://code.google.com/p/boatester/source/browse/trunk/BoaHarness/src/testharnes
 | object |  TestCaseFactory |  container for registering custom test case types  |
 | object |  RunSuiteParam  |  container with parameters |
 | method |  runSuite  |  entry point |
-
 
