@@ -138,9 +138,9 @@ echo "Report result" > out/report1.lst
 There is some useful API available to custom test case. It is documented in detail via 'doc' objects:
 
 
-http://code.google.com/p/boatester/source/browse/trunk/BoaHarness/src/testharness/TestBoa.py
+https://github.com/stanislawbartkowski/boatester/blob/master/BoaHarness/src/testharness/TestBoa.py
 
-http://code.google.com/p/boatester/source/browse/trunk/BoaHarness/src/testharness/TestCaseHelper.py
+https://github.com/stanislawbartkowski/boatester/blob/master/BoaHarness/src/testharness/TestCaseHelper.py
 
 ## TestCaseHelper ##
 
@@ -169,4 +169,3 @@ http://code.google.com/p/boatester/source/browse/trunk/BoaHarness/src/testharnes
 | object |  TestCaseFactory |  container for registering custom test case types  |
 | object |  RunSuiteParam  |  container with parameters |
 | method |  runSuite  |  entry point |
-
