@@ -147,7 +147,7 @@ https://github.com/stanislawbartkowski/boatester/blob/master/BoaHarness/src/test
 
 | **What** | **Name** | **Description** |
 |:---------|:---------|:----------------|
-| method | osPrefix | return "Windows" or "linux"|
+| method | osPrefix | return "windows" or "linux"|
 | method | isLinux |  |
 | method | prepareRunCommand  |  |
 | object | changeDir  | change current directory to running directory |
