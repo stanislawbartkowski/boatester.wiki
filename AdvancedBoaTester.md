@@ -41,17 +41,6 @@ Only three variables are supported:
 |resdir|Directory for current test case resources|
 |rundir|Working directory for test execution|
 
-{|
-|Orange
-|Apple
-|-
-|Bread
-|Pie
-|-
-|Butter
-|Ice cream 
-|}
-
 ## Prepare custom test case factory ##
 
 Custom test case factory should be registered. This factory:
