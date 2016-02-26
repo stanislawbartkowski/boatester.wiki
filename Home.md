@@ -2,19 +2,19 @@
 
 Boa is very simple test framework written in Python. It is an extension of Python's unit test package. It is platform independent, the only prerequisite is Python itself.
 
-Also can be run on Jython - Python implementation running on JVM platform. In that case the prerequisite is JRE and Jython package.
+Also, can be run on Jython - Python implementation running on JVM platform. In that case, the prerequisite is JRE and Jython package.
 
-It consists only of two Python's modules and a few classes and methods. The purpose was to create framework as simple as possible. Developer/tester should focus on writing and running test cases, not to struggle with the test tool.
+It consists only of two Python's modules and a few classes and methods. The purpose was to create a framework as simple as possible. Developer/tester should focus on writing and running test cases, not to struggle with the test tool.
 
 ## Some features of Boa test framework ##
 
-  * Automatic discovery of test cases. Every test case has its own directory (with subdirectories). So to add new test case to the test suite just create next subdirectory in the test suite directory. Test case directory should contain all resources needed to run this test. It is possible to have a common resources shared by more than one test case.
+  * Automatic discovery of test cases. Every test case has its own directory (with subdirectories). So to add a new test case to the test suite just create next subdirectory in the test suite directory. Test case directory should contain all resources needed to run this test. It is possible to have common resources shared by more than one test case.
 
   * Possibility to extend test case types (in Python). If you have more than one test case using the same pattern (for instance: take some data, run a program or do something, evaluate the result) one can define reusable custom test case handler (type)
 
   * Two test case types are predefined:
     * Run a program (binary, shell script, bat script) and propagate test result (passed / failed) by exit code
-    * Run a python unittest TestSuite object. http://docs.python.org/library/unittest.html#testsuite-objects. Test result is propagated by unittest assertion methods.
+    * Run a python unittest TestSuite object. http://docs.python.org/library/unittest.html#testsuite-objects. The test result is propagated by unittest assertion methods.
 
 Start now: [GettingStarted](GettingStarted)
 
@@ -37,18 +37,17 @@ New features related to selenium based test cases.
 2012/12/26
 
 SQL/ODBC testing is possible now. It is possible the unit testing of SP (stored procedure) and UDF (user defined functions).
-[Description](http://code.google.com/p/boatester/wiki/SqlUnitTesting?ts=1356557332&updated=SqlUnitTesting)
 [SqlUnitTesting](SqlUnitTesting)
 ## New feature added ##
 
-Helper for selenium based test written in Python.
+Helper for selenium based test is written in Python.
 
 http://code.google.com/p/boatester/wiki/SeleniumHelper
 
 ## New version ##
 2011/09/11
 
-I changed a method for file comparing. Instead of standard 'comp' function I'm using manual line by line comparing to avoid LF/CR hell.
+I changed a method for file comparing. Instead of standard 'comp' function, I'm using manual line by line comparing to avoid LF/CR hell.
 
 ## New version ##
 2011/07/04
