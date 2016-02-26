@@ -38,7 +38,7 @@ New features related to selenium based test cases.
 
 SQL/ODBC testing is possible now. It is possible the unit testing of SP (stored procedure) and UDF (user defined functions).
 [Description](http://code.google.com/p/boatester/wiki/SqlUnitTesting?ts=1356557332&updated=SqlUnitTesting)
-[SqlUnitTesting]
+[SqlUnitTesting](SqlUnitTesting)
 ## New feature added ##
 
 Helper for selenium based test written in Python.
