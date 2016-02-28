@@ -4,7 +4,7 @@ Getting started with BoaTestRunner - just next test framework.
 
 # Introduction #
 
-BoaTestRunner is very simple test framework written in Python. It is an extension to standard Python test framework PyUnit.
+BoaTestRunner is very simple testing framework written in Python. It is an extension to standard Python test framework PyUnit.
 
 In this document is described how to download and install BoaTestRunner and how to created and developed test cases.
 
@@ -12,9 +12,9 @@ In this document is described how to download and install BoaTestRunner and how 
 
 ## Prerequisites ##
 
-Host machine should have Python installed. Almost every linux distribution has Python as a part of standard configuration.
+Host machine should have Python installed. Almost every Linux distribution has Python as a part of a standard configuration.
 
-Framework was tested with Python 2.4. Was not tested with Python 3.x (future).
+The framework was tested with Python 2.4. Was not tested with Python 3.x (future).
 
 ## Instalation ##
 
@@ -74,28 +74,28 @@ TEST PASSED  number of tests : 3
 
 Following terms will be used:
 
-  * **BoaTestRunner** : test framework, test harness. Executes tests and evaluates result.
+  * **BoaTestRunner** : test framework, test harness. Executes tests and evaluates the result.
 
   * **Test**, **test case** : executed by BoaTestRunner. Should provide test result: passed or failed.
 
-  * **Test case resource** : directory containing all data, scripts, files necessary for test case to be run. Should be platform independent. Should be also "directory independent", cannot assume any absolute path.
+  * **Test case resource** : directory containing all data, scripts, files necessary for the test case to be run. Should be platform independent. Should be also "directory independent", cannot assume any absolute path.
 
   * **Test suite** : collection (subdirectories) of test case resources.
 
-  * **Common test resources** : collection of data used by more then one test case. Using of any common resource (subdirectory) is declarative.
+  * **Common test resources** : a collection of data used by more than one test case. Using of any common resource (subdirectory) is declarative.
 
-  * **Running test directory** : directory where test are performed. Directory is cleared at the beginning.
+  * **Running test directory** : the directory where the test is performed. The directory is cleared at the beginning.
 
-  * **Test case method, test case handler, test case type** : reusable method for running test. Two methods are predefined (Python TestSuite object and command). Custom test case handler can be defined.
+  * **Test case method, test case handler, test case type** : the reusable method for running test. Two methods are predefined (Python TestSuite object and command). Custom test case handler can be defined.
 
 
 ## How tests are organized ##
 
-Every test (test case) should be independent and repeatable. BoaTestRunner does not support test dependency e.g. next test case is using the output of the previous test. Test could be run in any order.
+Every test (test case) should be independent and repeatable. BoaTestRunner does not support test dependency e.g. next test case is using the output of the previous test. The test could be run in any order.
 
-Every test is a subdirectory in TestSuite directory. Test subdirectory should contain all resource needed to run test and elaborate test result. It is possible (although not necessary) to have a directory with common resources used by more than one test.
+Every test is a subdirectory in TestSuite directory. Test subdirectory should contain all resource needed to run a test and elaborate test result. It is possible (although not necessary) to have a directory with common resources used by more than one test.
 
-Test case subdirectory name should follow pattern: _test{number}_ e.g test1, test2 .. test12 ... BoaTestRunner is looking for test.properties file containing some information on test.
+Test case subdirectory name should follow a pattern: _test{number}_ e.g test1, test2 .. test12 ... BoaTestRunner is looking for test.properties file containing some information on the test.
 
 Example:
 
@@ -122,7 +122,7 @@ Only Test1\test.properties and Test2\test.properties files are required by BoaTe
 
 SomeData could contain additional resources used by tests. Usage of this resource should be declared in test.properties file. By default only files in test subdirectory are used.
 
-To add new test case simply create next directory (e.g Test3), lay down proper test.properties file and all files and directory necessary to run the test. New test case will be automatically discovered by BoaTestRunner.
+To add new test case simply create next directory (e.g Test3), lay down proper test.properties file and all files and directory necessary to run the test. The new test case will be automatically discovered by BoaTestRunner.
 
 ## How test suite is executed ##
 
@@ -142,20 +142,20 @@ To add new test case simply create next directory (e.g Test3), lay down proper t
 
 ## Example ##
 
-We want to create two test cases. First uses one test resource : file and test if this file is copied properly, the second is using also one common resource (another file). The expected result for first test is to have one file as resource, the expected result for the second test case is to have two files.
+We want to create two test cases. First uses one test resource: file and test if this file is copied properly, the second is using also one common resource (another file). The expected result for the first test is to have one file as a resource, the expected result for the second test case is to have two files.
 
 ## Plan your test suite structure ##
 
   * Create test launcher (Python module)
-  * Create shell script to start test.
+  * Create a shell script to start the test.
   * Select running test directory. Keep in mind that this directory is cleaned every time. Assume directory: /tmp/rundir
-  * Select test suite directory. Should contain two subdirectories : test1 and test2. Assume directory {HOME}/mytestsuite
-  * Create test script for every test (here simple shell script testing if file exists).
-  * Select directory for common resource. It could be the same directory as test suite directory {HOME}/mytestsuite/resource/
+  * Select test suite directory. Should contain two subdirectories: test1 and test2. Assume directory {HOME}/mytestsuite
+  * Create test script for every test (here simple shell script testing if the file exists).
+  * Select a directory for a common resource. It could be the same directory as test suite directory {HOME}/mytestsuite/resource/
 
 ## Create test launcher (Python module) ##
 
-Copy testboaharness.py module (from directory: boatester-read-only/TestBoaHarness/src). Assume that this file name is runtest.py. This module assumes that test suite resource is the same as common resource dirextory.
+Copy testboaharness.py module (from directory: boatester-read-only/TestBoaHarness/src). Assume that this file name is runtest.py. This module assumes that test suite resource is the same as a common resource directory.
 
 Additional information: one can get more detailed information by uncommenting line with logging settings.
 
@@ -231,7 +231,7 @@ Explanation:
       * is copied to:
       * /tmp/rundir/out/file1.txt
   * linux.command
-    * Defines script (command) to run for linux platform. Script should exit with code 0 if success and non zero if failure. Script is copied to running test directory and launched there.
+    * Defines script (command) to run for Linux platform. The script should exit with code 0 if success and nonzero if failure. The script is copied to running test directory and launched there.
   * windows.command
     * The same for windows system
 
@@ -246,7 +246,7 @@ if test -f out/file1.txt; then exit 0; fi
 exit 1
 ```
 
-Self descriptive !
+Self-descriptive!
 
 ### Summary ###
 
@@ -285,7 +285,7 @@ Congratulations !
 
 ### Create test case directory ###
 
-This second test is very like to first but this time we want to use common resource.
+This second test is very like to first but, this time, we want to use the common resource.
 
 So let's create one common resource:
 
@@ -306,13 +306,13 @@ linux.command=test.sh
 windows.command=test.cmd
 ```
 
-This file is exactly the same as before, only one line was added :
+This file is exactly the same as before, only one line was added:
 
 ```
 copycommonres=resource/dir1:out
 ```
 
-This line copies resource/dir1 directory to out directory of test running directory.
+This line copies resource/dir1 directory to out a directory of test running directory.
 
 ### Create test script ###
 
@@ -357,7 +357,7 @@ Property file contains:
 testcase=Test3Case
 ```
 
-The testcase property indicates that Python module Test3Case.py will be used to run test.
+The testcase property indicates that Python module Test3Case.py will be used to run a test.
 
 ### Create Python Test Case object ###
 
@@ -396,7 +396,7 @@ def injectParam(param,tepar) :
     Test3Case.tepar = tepar
 ```
 
-This method is mandatory. BoaTestRunner inject 'TestParam' and 'OneTestParam' container containing common and test case specific parameters.
+This method is mandatory. BoaTestRunner injects 'TestParam' and 'OneTestParam' container containing common and test case specific parameters.
 
 ```
     def setUp(self):
@@ -412,9 +412,9 @@ Unlike shell script the Python module should on its own to copy resources (prepa
         self.assertTrue(res)         
 ```
 
-It is test case in the flesh.
+It is the test case in the flesh.
 
-Very important: test result is propagated by TestCase assertion statament.
+Very important: test result is propagated by TestCase assertion statement.
 
 ```
     def tearDown(self) :
@@ -425,7 +425,7 @@ Restores current directory.
 
 ## Creating fourth test case ##
 
-This test case is almost identical as the third one but uses also common resource.
+This test case is almost identical as the third one but uses also a common resource.
 
 Create $HOME/mytestsuit/test4/test.properties file
 
