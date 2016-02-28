@@ -25,6 +25,11 @@ Advanced: [AdvancedBoaTester](AdvancedBoaTester)
 Remote deploying and remote testing.
 
 ## New version ##
+2016/02/28
+
+Netezza PDA plugin tester. Allows testing nzsql scripts and nzsql SQL statement.
+
+## New version ##
 2013/03/17
 
 Tested with Selenium 2.
