@@ -28,6 +28,7 @@ Remote deploying and remote testing.
 2016/02/28
 
 Netezza PDA plugin tester. Allows testing nzsql scripts and nzsql SQL statement.
+https://github.com/stanislawbartkowski/boatester/wiki/Netezza-PDA-tester
 
 ## New version ##
 2013/03/17
