@@ -6,18 +6,18 @@
 
 There is no standard framework for SQL unit testing. By "SQL unit testing" I mean testing the SQL server code being developed: SP (stored procedures) and UDF (user defined functions).
 The most common method is to use the client framework, for instance: JUnit for Java and JDBC, [PyUnit](http://docs.python.org/2/library/unittest.html) for Python and C/C++ framework (like [googletest](http://code.google.com/p/googletest/) for ODBC client.
-There is nothing wrong with that but any time it requires a lot of manual coding, even for the simple test scenario. So I decided to create my own simple SQL unit test framework. The purpose is to provide some method for running and executing SQL test scenario without coding.
+There is nothing wrong with that but anytime it requires a lot of manual coding, even for the simple test scenario. So I decided to create my own simple SQL unit test framework. The purpose is to provide some method for running and executing SQL test scenario without coding.
 
 # General description #
 The SQLTester is a plugin for BoaTester. BoaTester is a general framework for supervising the whole testing process, SQLTester is only the way of executing one (or more) test cases.
 As a method for connecting and executing SQL I chose the [pyodbc](http://code.google.com/p/pyodbc/). So before running any test ODBC connection should be set and valid and also pyodbc package should be installed.
 Test scenario (execution steps and validation points) is described in a text file. The file is divided into "sections" (marked by [section](section.md) line at the beginning). Every "section" describes a sequence of test steps. A line in section contains one step. There are three types of lines:
   * Line (also several lines) containing SQL statement to execute, also stored procedure invocation.
-  * Validation. Validation contains SQL SELECT statement to execute and check that columns contains expected value (also NULL and NOT NULL). So "validation" is based on checking that (result set or table) rows contain desired value.
+  * Validation. Validation contains SQL SELECT statement to execute and check that column contains expected value (also NULL and NOT NULL). So "validation" is based on checking that (result set or table) rows contain desired value.
   * Comment
   * Calling another section.
 
-Executing test case means executing line after line of test section content. "Test passed" means that the test case has been executed to the last line without any sql exception not caught and all validation points passed.
+Executing test case means executing line after line of test section content. "Test passed" means that the test case has been executed to the last line without any SQL exception not caught and all validation points passed.
 
 # Simple example #
 Let's consider a very simple test case scenario.
@@ -35,10 +35,10 @@ verify: SELECT COUNT(*) AS C FROM MESS
 equal C 2
 ```
 
-'sqlexception' means that SQLTester should caught sql execption thrown by sql statement. In this example the exception is expected because table MESS could exist already. It is possible to ignore all exceptions (like this example) or ignore only one expected sql code.
+'SQL exception' means that SQLTester should catch SQL exceptions thrown by the sql statement. In this example, the exception is expected because table MESS could exist already. It is possible to ignore all exceptions (like this example) or ignore only one expected SQL code.
 
 # Another simple example #
-As above but check that table contains two rows with not NULL values and there is not third row.
+As above but check that table contains two rows with not NULL values and there is not the third row.
 ```
 [test2]
 sqlexception(42S01): CREATE TABLE MESS (M VARCHAR(100))
@@ -51,7 +51,7 @@ equal M bbbb
 eof
 ```
 
-In this example SQLTester ignores only 42S01 sql code, any other sql code will fail the test. Unfortunately, this code describing that table already exists is specific for DB2 and can be not valid for any other database.
+In this example SQLTester ignores only 42S01 SQL code, any other SQL code will fail the test. Unfortunately, this code describing that table already exists is specific for DB2 and can be not valid for any other database.
 Lines after **verify** are related to rows consecutively fetched from the result set. The command **eof** means that no more rows are expected at that moment or the test fails otherwise.
 
 # Stored procedure #
@@ -79,7 +79,7 @@ eof
 ```
 ## OUT parameters ##
 Unfortunately, neither SQLTester nor pyodbc does not support direct getting and testing OUT parameter value.
-The only way is to enclose stored procedure returning value via OUT parameter by some code (often vendor specific), put this value to a staging table and and check the row in this table using method described above.
+The only way is to enclose stored procedure returning value via OUT parameter by some code (often vendor specific), put this value to a staging table and check the row in this table using method described above.
 ```
 [setup]
 sql: CREATE OR REPLACE PROCEDURE COUNTMESS(OUT C INTEGER)
@@ -102,9 +102,9 @@ equal RES1 2
 eof
 ```
 ## Exception signalling ##
-Stored procedure (like any other SQL statements) sometimes throws an exception (sql error code). Sometimes it is expected sometimes not. There are three possible choices.
-  * Stored procedure should executed without any exception (most cases). Any exception should fail the test.
-  * Ignore exceptions (all or one particular) if it has been thrown. Typical example is CREATE TABLE  clause where it is expected that TABLE exists already.
+Stored procedure (like any other SQL statements) sometimes throws an exception (SQL error code). Sometimes it is expected sometimes not. There are three possible choices.
+  * Stored procedure should execute without any exception (most cases). Any exception should fail the test.
+  * Ignore exceptions (all or one particular) if it has been thrown. A typical example is CREATE TABLE  clause where it is expected that TABLE exists already.
   * Exception is required and fail the test if it is not thrown.
 ```
 [setup]
@@ -124,7 +124,7 @@ print: This test should fail
 sqlexceptionexpected(75000): CALL THROWSIGNAL(NULL);
 ```
 This simple example covers all cases. The last test will fail because the exception is required here.
-**Warning** Unfortunately, ODBC call sequence format ( {CALL THROWSIGNAL(NULL); ) does not pass sql error codes. So if sql error detection matters one should use vendor specific stored procedure calling clause.
+**Warning** Unfortunately, ODBC call sequence format ( {CALL THROWSIGNAL(NULL); ) does not pass SQL error codes. So if SQL error detection matters one should use vendor-specific stored procedure calling clause.
 ## UDF User Defined Functions ##
 The same problem related to OUT parameters for stored procedure address also testing UDF. There is no way to get and test the return value of the UDF but we can use staging table for passing the values.
 ```
@@ -151,7 +151,7 @@ equal RES1 4
 equal RES1 9
 eof
 ```
-So we are very happy that 2+2=4 holds true also in database world.
+So we are very happy that 2+2=4 holds true also in the database world.
 # Parameter markers #
 Sometimes it is convenient to use parameter markers instead of hardcoded values. Although the main advantage of prepared statements - prepare once and then reuse it any times thus improving performance - is not consumed here.
 ```
@@ -168,7 +168,7 @@ eof
 ```
 There could be more than one parameter markers and values. Delimiter is a space and it is possible (like in this example) escape space inside value.
 # Vendor specific #
-One of the downside of a database programming is to deal with different vendor specific syntax. It matters particularly if we don't want to be limited to only the common subset of all dialects. There is no simple solution to this problem. But SQLTester provides simple solution to run the same test and to overcome some problems.
+One of the downsides of a database programming is to deal with different vendor specific syntax. It matters particularly if we don't want to be limited to only the common subset of all dialects. There is no simple solution to this problem. But SQLTester provides a simple solution to run the same test and to overcome some problems.
 Assume that we want to create a table with autoincrement field. SQLTester allows to define a 'dbtype' parameter and to qualify some vendor specific definitions.
 ```
 dbtype=db2
@@ -183,7 +183,7 @@ db2.sql: ALTER TABLE PERSONID ALTER COLUMN ID SET GENERATED ALWAYS AS IDENTITY
 iany.sql:ALTER TABLE PERSONID ALTER ID DEFAULT AUTOINCREMENT
 sql: INSERT INTO PERSONID VALUES(DEFAULT,'John Smith')
 ```
-To use vendor specific syntax it is enough to comment and uncomment db2type property. **Important** The meaning of dbtype property is meaningless, it is used only as a prefix for sql test lines. It does not have any additional meaning attached.
+To use vendor specific syntax it is enough to comment and uncomment db2type property. **Important** The meaning of dbtype property is meaningless, it is used only as a prefix for SQL test lines. It does not have any additional meaning attached.
 # Macro substitution #
 Sometimes the same string is used more than once. ODBCHelper provides a mechanism like "macro substitution". Simple define somewhere in the property file (command and local) a name and then put %(name)% in the test file.
 Example:
@@ -239,9 +239,9 @@ odbcrun=*
 ```
 ## SQL test file ##
 ### Description ###
-Two SQL test files are used. The first is common and is searched in global resource directory. It could contain some test scenario common for all test cases. For instance: common [setup](setup.md) scenario. The second is local test file contained in test case directory. The SQLTester while resolving test case name firstly looks into local test file and secondly into global.
+Two SQL test files are used. The first is common and is searched in the global resource directory. It could contain some test scenario common for all test cases. For instance: common [setup](setup.md) scenario. The second is local test file contained in test case directory. The SQLTester while resolving test case name firstly looks into a local test file and secondly into global.
 ### Format ###
-The sql test file is divided into "sections". Section is a sequence of lines starting with section header **[name](secion.md)** until next section header is found or end of file is reached
+The SQL test file is divided into "sections". Section is a sequence of lines starting with section header **[name](secion.md)** until next section header is found or end of file is reached
 ```
 [default]
 test line1 
@@ -261,30 +261,30 @@ test line2
   1. **test action(parameter1 parameter2 ..)** line content
   1. line not started with any reserved name is regarded as the continuing of the previous line
 
-List of action reserved names. Action reserved name should start from the first column. If terminated with : then there should be no space between word and : For instance **sql:** , not **sql :**
+List of action reserved names. Action reserved name should start with the first column. If terminated with: then there should be no space between word and : For instance **sql:** , not **sql :**
 | **Action name** | **Parameters possible** | **Continuing** | **Description** |
 |:----------------|:------------------------|:---------------|:----------------|
-| sql: | List of parameters for marker parameters. Parameters are separated by space. For space inside parameter use escape sequence (\ ) | Any next line not started with reserved name is regarding as sql continuing | Executes sql statement. Can contain position markers (?). In this case parameter values are taken from action parameter sequence. Any exception thrown fails the statement and the whole test |
-| sqlexception: | The first parameter could be empty or is equal the the sql code expected, the next parameters are position markers values | As above | The same as above but sql exception is caught. If sql error parameter is defined then only error code equals to the sql exception is valid. If sql error parameter is not defined than all exceptions are ignored |
-| sqlexceptionexpected: | As above | As above | As above. The only difference that sql executed normally (without exception) fails the test |
+| sql: | List of parameters for marker parameters. Parameters are separated by space. For space inside parameter use escape sequence (\ ) | Any next line not started with a reserved name is regarding as SQL continuing | Executes SQL statement. Can contain position markers (?). In this case, parameter values are taken from action parameter sequence. Any exception thrown fails the statement and the whole test |
+| SQL exception: | The first parameter could be empty or is equal  the SQL code expected, the next parameters are position markers values | As above | The same as above but the SQL exception is caught. If SQL error parameter is defined then only error code equals to the SQL exception is valid. If SQL error parameter is not defined then all exceptions are ignored |
+| sqlexceptionexpected: | As above | As above | As above. The only difference that SQL executed normally (without exception) fails the test |
 | -- | No | No | Comment |
 | print: | No | No | Python 'print' command. |
 | commit: | No | No | Issue commit |
 | calltest: | No | No | Start execution of another test. After completing the test (if not failed) continues execution the current test. |
-| verify: | No | Next lines contain validation criteria for rows fetched | Executes the statement and the next lines validates the rows retrieved from the sql statement just executed.|
+| verify: | No | Next lines contain validation criteria for rows fetched | Executes the statement and the next lines validate the rows retrieved from the SQL statement just executed.|
 
 ### Verify line format ###
-Format for lines validating the rows retrieved (**verify:** action described above). Every lines is applied to the next row retrieved from the statement attached to the **verify:** action.
+Format for lines validating the rows retrieved (**verify:** action described above). Every line is applied to the next row retrieved from the statement attached to the **verify:** action.
 
 **Condition 1, Condition 2 ..**
 
-Conditions applied are separated by comma (,). If comma is used inside condition should be escaped (\,).
+Conditions applied are separated by a comma (,). If the comma is used inside condition should be escaped (\,).
 
 Single condition format.
 
 **action name parameter1 parameter2**
 
-Action and parameters are separated by space. If space is used inside condition should be escaped (\ ). Parameter1 and Parameter2 has meaning related to the action. The following actions are recognized.
+Action and parameters are separated by space. If space is used inside condition should be escaped (\ ). Parameter1 and Parameter2 have meaning related to the action. The following actions are recognized.
 
 | **Action name** | **Parameter 1** | **Parameter 2** | **Description** |
 |:----------------|:----------------|:----------------|:----------------|
@@ -304,5 +304,5 @@ The example is provided [here](http://code.google.com/p/boatester/source/browse/
 Full source code with comments is available [here](http://code.google.com/p/boatester/source/browse/trunk/BoaHarness/src/testharness/ODBCHelper.py).
 # Future #
   * More validation checkers (notequal etc..)
-  * More advanced test setup, for instance data loading.
+  * More advanced test setup, for instance, data loading.
   * Performance or throughput testing (?)
