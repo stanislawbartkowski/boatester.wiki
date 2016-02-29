@@ -20,18 +20,39 @@ A sample test setup is available [here](https://github.com/stanislawbartkowski/b
 
 nzsqlcase.py  Customizable Boa tester starter
 runtest.sh  Command line for nzsqlcase.py
-  * resource  Directory containing all test case scenarios and dependencies.
-    commonprop.cfg  Common property file having global definitions.
-    nzsqlrun.sh  Wrapper for nzsql command line tool
-    * test Contains all test scenarios
-      * Test1 Test scenario number 1
-        * out Directory containing all expected test output, all files should have .txt extensions.
-          lst1.txt
-          lst2.txt
-          ....
-        test.properties Properties for a specific test scenario.
-        nztest.scen Specification of test scenario steps and verification points.
-        ... all other dependencies and test artifacts
-      * Test2
+  * resource  Directory containing all test case scenarios and dependencies.<br>
+    commonprop.cfg  Common property file having global definitions<br>
+    nzsqlrun.sh  Wrapper for nzsql command line tool<br>
+    * test Contains all test scenarios<br>
+      * Test1 Test scenario number 1<br> 
+        test.properties Properties for a specific test scenario<br>
+        nztest.scen Specification of test scenario steps and verification points<br>
+        ... all other dependencies and test artifacts<br>
+        * out Directory containing all expected test output, all files should have .txt extensions<br>
+          lst1.txt<br>
+          lst2.txt<br>
+          ....<br>
+      * Test2<br>
+       test.properties<br>
+       nztest.scen<br>
+         * out<br>
+            lst1.txt<br>
+            ....<br>
+      * Test3<br>
+      ....<br>
 
+##More detailed description of test elements##
+
+###[runtest.sh](https://github.com/stanislawbartkowski/boatester/blob/master/NZPDATester/runtest.sh)###
+Command line test starter. Launches Python nzsqlcase.py module.
+###[nzsqlcase.py](https://github.com/stanislawbartkowski/boatester/blob/master/NZPDATester/nzsqlcase.py)###
+Python test weaver. Contains common configuration parameters, can be customized accoring to needs.
+###[resource/commonprop.cfg](https://github.com/stanislawbartkowski/boatester/blob/master/NZPDATester/resource/commonprop.cfg)###
+Contains properties shared by all test. The only required definition is **nzsql** property, launcher for nzsql script. The property file can be extended according to needs.
+###[resource/nzsqlrun.sh](https://github.com/stanislawbartkowski/boatester/blob/master/NZPDATester/resource/nzsqlrun.sh)###
+Defined by **nzsql** property in commonprop.cfg file. The nzsql launcher, should contain all necessary environment variables to execute nzsql scripts and statements without providing any additional parameters. But it is possible to define additional parameters specific for a particular test, for instance, different credentials, in the file nztest.scen, test scenario step sequence.
+
+
+ 
+   
 
