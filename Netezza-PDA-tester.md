@@ -11,4 +11,27 @@ So what I need is a test harness allowing executing the following tasks in a sim
 * verification feature to determine whether the test passed or failed
 
 ##Solution##
-I found that an extension of BoaTester framework provides the solution to the aforementioned problem. The whole add-on logic is contained in a single Python module. The source code is available here. Once installed and configured, it makes defining and adding new test scenarios very easy.
+I found that an extension of BoaTester framework provides the solution to the aforementioned problem. The whole add-on logic is contained in a single Python module. The source code is available [here](https://github.com/stanislawbartkowski/boatester/blob/master/BoaHarness/src/testharness/NZPDATestCase.py). Once installed and configured, it makes defining and adding new test scenarios very easy.
+
+##Sample template##
+A sample test setup is available [here](https://github.com/stanislawbartkowski/boatester/tree/master/NZPDATester). Can be copied and used as a starting point or template.
+
+##General structure##
+
+nzsqlcase.py  Customizable Boa tester starter
+runtest.sh  Command line for nzsqlcase.py
+  * resource  Directory containing all test case scenarios and dependencies.
+    commonprop.cfg  Common property file having global definitions.
+    nzsqlrun.sh  Wrapper for nzsql command line tool
+    * test Contains all test scenarios
+      * Test1 Test scenario number 1
+        * out Directory containing all expected test output, all files should have .txt extensions.
+          lst1.txt
+          lst2.txt
+          ....
+        test.properties Properties for a specific test scenario.
+        nztest.scen Specification of test scenario steps and verification points.
+        ... all other dependencies and test artifacts
+      * Test2
+
+
