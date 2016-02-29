@@ -9,5 +9,6 @@ So what I need is a test harness allowing executing the following tasks in a sim
 * nzsql and single SQL statement
 * bash script
 * verification feature to determine whether the test passed or failed
+
 ##Solution##
 I found that an extension of BoaTester framework provides the solution to the aforementioned problem. The whole add-on logic is contained in a single Python module. The source code is available here. Once installed and configured, it makes defining and adding new test scenarios very easy.
