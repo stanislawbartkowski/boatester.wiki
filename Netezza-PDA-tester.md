@@ -24,7 +24,7 @@ runtest.sh  Command line for nzsqlcase.py
     commonprop.cfg  Common property file having global definitions<br>
     nzsqlrun.sh  Wrapper for nzsql command line tool<br>
     * test Contains all test scenarios<br>
-      * Test1 Test scenario number 1<br> 
+      * Test1 Test scenario number 1, contains all properties and artifacts related to a single test<br> 
         test.properties Properties for a specific test scenario<br>
         nztest.scen Specification of test scenario steps and verification points<br>
         ... all other dependencies and test artifacts<br>
@@ -50,9 +50,36 @@ Python test weaver. Contains common configuration parameters, can be customized 
 ###[resource/commonprop.cfg](https://github.com/stanislawbartkowski/boatester/blob/master/NZPDATester/resource/commonprop.cfg)###
 Contains properties shared by all test. The only required definition is **nzsql** property, launcher for nzsql script. The property file can be extended according to needs.
 ###[resource/nzsqlrun.sh](https://github.com/stanislawbartkowski/boatester/blob/master/NZPDATester/resource/nzsqlrun.sh)###
-Defined by **nzsql** property in commonprop.cfg file. The nzsql launcher, should contain all necessary environment variables to execute nzsql scripts and statements without providing any additional parameters. But it is possible to define additional parameters specific for a particular test, for instance, different credentials, in the file nztest.scen, test scenario step sequence.
+Defined by **nzsql** property in commonprop.cfg file. The nzsql launcher should contain all necessary environment variables to execute nzsql scripts and statements without providing any additional parameters. But it is possible to define additional parameters specific for a particular test, for instance, different credentials, in the file nztest.scen, test scenario step sequence.
+
+###resource/Test1###
+  [test.properties](https://github.com/stanislawbartkowski/boatester/blob/master/NZPDATester/resource/test/Test1/test.properties)
+
+At least two properties are required. Any other are test specific.
+* descr : Test description
+* nztest=nztest : Marker for PDA Netezza test case.
 
 
+##[nztest.scen](https://github.com/stanislawbartkowski/boatester/blob/master/NZPDATester/resource/test/Test1/nztest.scen)##
+Test scenario steps are defined in **nztest.scen**. Every line describes a single test executed stating from the top. Empty lines are ignored, # at the beginning is a comment line. 
+The single line contains at most three columns separated by | character. A line can contain less than three columns, the missing columns accept an empty value.
+The **nztest.scen** file can contain property substitution, placeholder %(parameter key)s. During execution the placeholder is replaced by a property from commonprop.cfg file, test specific test.properties file or environment variable.
+
+Format:
+
+command: SQL statement or script name | output file name | verify | additional command line parameters
  
-   
+### command
+Command to be executed. Command shout be completed by colon (:). The following command are implmented:
+* **nzscript:**
+* sql:
+* nzpathscript:
+* runpathsh:
+* runsh:
+* verify
+
+### SQL statement or script name
+Depending on command SQL statement body, bash or nzsql script name, relative or absolute path.
+
+
 
