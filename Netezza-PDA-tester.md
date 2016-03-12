@@ -158,7 +158,7 @@ Example:
 Launching sequence:
 > /home/sbartkowski/boa/boatester/NZPDATester/resource/dosomething.sh 
 
-The **verify** column is not empty so verification takes place immediately after execution. The fails if script exits with non-zero exit code.
+The **verify** column is not empty so verification takes place immediately after execution. The test fails if script exits with non-zero exit code.
 
 ###runsh:
 
