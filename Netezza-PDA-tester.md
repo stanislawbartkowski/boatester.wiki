@@ -168,8 +168,6 @@ The same as **runpathsh:** but the bash script is in the test directory.
 
 Makes sense only if nztest.scn file contains lines having **lst output** column without **verify** specified. **verify:** matches all output from nztest.scn against all .txt reference file found in <path>/resource/test/Test/out directory. If any file differs the test fails.
 
-##Summary example
-
 
 
 
