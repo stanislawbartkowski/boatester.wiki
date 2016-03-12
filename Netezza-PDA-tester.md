@@ -96,7 +96,7 @@ If not empty, additional command line parameters for nzsql utility or bash scrip
 ### Example of nztest.scn
 
 ........<br>
-| sql: | SELECT * FROM _v_users | lst1 | verify<br>
+| sql:  SELECT * FROM _v_users | lst1 | verify<br>
 | sql: |<br>
 <br>
 ..........
@@ -109,6 +109,66 @@ resource<br>
 
 The output of **SELECT** statement is compared against **lst1.txt**. If both files do not match, then test is stopped as failed.
 
+## More information about nztest.scn commands
+
+###nzscript:
+Invokes nzsql command with -f parameter. The script name is the content of second column. The script should exist in the test directory.<br>
+Example<br>
+nzscript: | setup.sql<br>
+
+resource<br>
+*nzsqlrun.sh<br>
+
+*test<br>
+
+ *Test1<br>
+
+   *setup.sql<br>
+
+Launching sequence: nzsqlrun.sh -f <path>/resource/test/Test1/setup.sql
+
+If additional parameters are specified the they are applied to launching sequence.
+
+> nzscript:  setup.sql | | | -d DBTEST -U user -W secret
+
+Launching: nzsqlrun.sh -f <path>/resource/test/Test1/setup.sql -d DBTEST -U user -W secret
+###sql:
+Should always be paired. The first **sql:** denotes the beginning of the SQL statement to be executed and the second marks the end. This way the long SQL statement can span over several lines making it more readable. Only the first **sql:** command could contain additional parameters, the second one is only the end marker. During the running SQL from every line is concatenated and executed as a single statement. As well, additional command line parameters can be specified if necessary.
+
+Example: <br>
+>sql:  SELECT * username, groupname s from _v_user | lst1 | verify | -d DBTEST <br>
+>   where username='USERXYZ' or username='USER123' <br>
+>sql: <br>
+
+Launching sequence: mzsqlrun.h  -c "select username from _v_user where username='USERXYZ' or username='USER123' -d DBTEST 
+
+###runpathsh:
+Run bash script. Script name to be executed is specified in the second column. Script name should be a full path name, it is not amended. It could be the main script under test, share by more than one test. Best practice is to user property substitution feature to have a single configuration point.
+
+Example:
+
+*resource<br>
+   *commonprogp.cfg<br>
+       *mainscript=/home/sbartkowski/boa/boatester/NZPDATester/resource/dosomething.sh<br>
+   *test<br>
+      *Test1<nr>
+         *nztest.scen<br>
+             *runpathsh: %(mainscript)s||verify<br>
+
+Launching sequence:
+> /home/sbartkowski/boa/boatester/NZPDATester/resource/dosomething.sh 
+
+The **verify** column is not empty so verification takes place immediately after execution. The fails if script exits with non-zero exit code.
+
+###runsh:
+
+The same as **runpathsh:** but the bash script is in the test directory.
+
+###verify:
+
+Makes sense only if nztest.scn file contains lines having **lst output** column without **verify** specified. **verify:** matches all output from nztest.scn against all .txt reference file found in <path>/resource/test/Test/out directory. If any file differs the test fails.
+
+##Summary example
 
 
 
