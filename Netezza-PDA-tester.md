@@ -70,7 +70,7 @@ Format:
 command: SQL statement or script name | output file name | verify | additional command line parameters
  
 ### command
-Command to be executed. Command shout be completed by colon (:). The following command are implmented:
+Command to be executed. Command shout be completed by the colon (:). The following commands are implemented:
 * **nzscript:**
 * sql:
 * nzpathscript:
@@ -79,7 +79,38 @@ Command to be executed. Command shout be completed by colon (:). The following c
 * verify
 
 ### SQL statement or script name
-Depending on command SQL statement body, bash or nzsql script name, relative or absolute path.
+Depending on the command, SQL statement body, bash or nzsql script name, relative or absolute path.
+
+### output file name
+If not empty, an identifier of the output stream caught during execution. Test harness automatically adds .txt extension. The output file is later matched with the reference output file prepared beforehand.
+
+### verify
+Should be empty or contain **verify** word. If not empty test framework verifies the execution two ways:
+* The nzsql or bash scripts exit with 0 exit code
+* If **output file name** column is not empty compares current output against reference output in **out** directory.
+If any of the checks fails the test is stopped as failed.
+
+### additional command line parameters
+If not empty, additional command line parameters for nzsql utility or bash script specified in **Sql or script name** column.
+
+### Example of nztest.scn
+
+........<br>
+| sql: | SELECT * FROM _v_users | lst1 | verify<br>
+| sql: |<br>
+<br>
+..........
+<br>
+resource<br>
+   * test<br>
+     * Test1<br>
+        * out<br>
+          * lst1.txt<br>
+
+The output of **SELECT** statement is compared against **lst1.txt**. If both files do not match, then test is stopped as failed.
+
+
+
 
 
 
